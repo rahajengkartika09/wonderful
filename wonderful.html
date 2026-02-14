@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonderful Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #fff;
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 40px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: black;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .menu i {
+            margin-right: 6px;
+        }
+
+        .menu a:hover {
+            color: rgb(250, 42, 27);
+        }
+
+        .hero {
+            margin-top: 60px;
+            height: 70vh;
+            background-image: url("https://cdn.urlaubsguru.at/wp-content/uploads/2018/04/shutterstock_636529283.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 48px;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        .event-section {
+            padding: 80px 40px;
+            background: #f8f8f8;
+        }
+
+        .event-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .event-card {
+            background: white;
+            width: 100%;
+            max-width: 320px;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .event-card-content {
+            padding: 20px;
+        }
+
+        .event-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .event-card span {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .event-card p {
+            font-size: 14px;
+            color: #333;
+            margin: 10px 0 15px;
+        }
+
+        .event-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgb(250, 42, 27);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .event-btn:hover {
+            background: rgb(220, 30, 20);
+        }
+
+        .destinasi-section {
+            padding: 50px 35px;
+            background-color: #f8f8f8;
+        }
+
+        .destinasi-section h2 {
+            font-size: 13px;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            letter-spacing: 8px;
+            color: black;
+            margin-bottom: 10px;
+        }
+
+        .destinasi-section p {
+            text-align: center;
+            font-size: 50px;
+            font-family: 'Times New Roman', Times, serif;
+            color: rgb(10, 17, 42);
+        }
+
+        .destinasi-grid {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, 375px);
+            gap: 30px;
+            justify-content: start;
+        }
+
+        .destinasi-card {
+            position: relative;
+            background-color: #f4faf4;
+            width: 375px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .destinasi-img {
+            width: 100%;
+            height: 275px;
+            object-fit: cover;
+        }
+
+        .text-content p {
+            position: absolute;
+            left: 15px;
+            bottom: 15px;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.45);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .perjalanan-section {
+            padding: 80px 70px;
+            background: white;
+        }
+
+        .perjalanan-section h2 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 10px;
+            letter-spacing: 6px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: #666;
+            margin-bottom: 70px;
+            font-size: 20px;
+            letter-spacing: 2px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .perjalanan-item {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .perjalanan-item img {
+            width: 30%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .perjalanan-text {
+            width: 60%;
+        }
+
+        .perjalanan-text h3 {
+            font-size: 22px;
+            letter-spacing: 5px;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            margin-bottom: 20px;
+            color: rgb(250, 42, 27);
+        }
+
+        .perjalanan-text ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .perjalanan-text ul li {
+            margin-bottom: 14px;
+            font-size: 16px;
+            color: #444;
+            transition: 0.3s;
+        }
+
+        .perjalanan-text ul li:hover {
+            transform: translateX(8px);
+            color: rgb(250, 42, 27);
+        }
+
+        .reverse {
+            flex-direction: row-reverse;
+        }
+
+        @media (max-width: 900px) {
+            .perjalanan-item {
+                flex-direction: column;
+            }
+
+            .perjalanan-item img,
+            .perjalanan-text {
+                width: 100%;
+            }
+        }
+
+        .hubungi-section {
+            padding: 80px 60px;
+            background-color: white;
+        }
+
+        .hubungi-container {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hubungi-info {
+            width: 50%;
+        }
+
+        .hubungi-info h2 {
+            font-size: 30px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-bottom: 15px;
+            color: rgb(1, 29, 48);
+        }
+
+        .hubungi-info p {
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .info-item i {
+            margin-right: 10px;
+            color: rgb(250, 42, 27);
+        }
+
+        .sosial-icons i {
+            font-size: 22px;
+            margin-right: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sosial-icons i:hover {
+            transform: scale(1.2);
+        }
+
+        .hubungi-form {
+            width: 50%;
+        }
+
+        .hubungi-form form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hubungi-form input,
+        .hubungi-form textarea {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        .hubungi-form button {
+            padding: 10px;
+            background: rgb(8, 90, 148);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .hubungi-form button:hover {
+            background: rgb(1, 36, 59);
+            transform: translateY(-3px);
+        }
+        
+    @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                align-items: center;
+            }
+
+            .menu {
+                position: static;
+                transform: none;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+                margin-top: 10px;
+                text-align: center;
+            }
+
+            .hero {
+                height: 60vh;
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+                letter-spacing: 2px;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .destinasi-grid {
+                grid-template-columns: 1fr;
+                justify-content: center;
+            }
+
+            .destinasi-card {
+                width: 100%;
+            }
+
+            .perjalanan-section {
+                padding: 60px 25px;
+            }
+
+            .perjalanan-item {
+                flex-direction: column;
+                gap: 25px;
+                text-align: center;
+            }
+
+            .perjalanan-item img {
+                width: 100%;
+                height: auto;
+            }
+
+            .perjalanan-text {
+                width: 100%;
+            }
+
+            .hubungi-section {
+                padding: 60px 25px;
+            }
+
+            .hubungi-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .hubungi-info,
+            .hubungi-form {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <img src="https://logos-download.com/wp-content/uploads/2016/10/Wonderful_Indonesia_logo.png" alt="logo">
+        </div>
+
+        <div class="menu">
+            <a href="#home"><i class="fa-solid fa-house"></i>Home</a>
+            <a href="#event"><i class="fa-solid fa-calendar-days"></i>Event</a>
+            <a href="#destinasi"><i class="fa-solid fa-map-location-dot"></i>Destinasi</a>
+            <a href="#perjalanan"><i class="fa-solid fa-plane-departure"></i>Perjalanan</a>
+            <a href="#sosial_media"><i class="fa-solid fa-share-nodes"></i>Sosial Media</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>WONDERFUL INDONESIA</h1>
+        </section>
+
+        <section id="event" class="event-section">
+            <h2>Festival Budaya Nusantara</h2>
+            <div class="event-grid">
+                <div class="event-card">
+                    <img src="https://festivation.com/images/bali-arts-festival-2025-denpasar-guide.webp">
+                    <div class="event-card-content">
+                        <h4>Bali Arts Festival</h4>
+                        <span>📅 06 Juni – 06 Juli</span>
+                        <span>📍 Denpasar, Bali</span>
+                        <p>Festival budaya tahunan dengan seni dan tradisi Bali.</p>
+                        <a href="#" class="event-btn">Lihat Detail</a>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <img src="https://helloindonesia.id/wp-content/uploads/2025/09/Sekaten-Yogyakarta-1536x838.jpg">
+                    <div class="event-card-content">
+                        <h4>Sekaten Yogyakarta</h4>
+                        <span>📅 November</span>
+                        <span>📍 Keraton, Yogyakarta</span>
+                        <p>Tradisi budaya Keraton untuk memperingati Maulid Nabi.</p>
+                        <a href="#" class="event-btn">Lihat Detail</a>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <img src="https://asset-2.tstatic.net/lombok/foto/bank/images/festival-speed-mandalikajpg.jpg">
+                    <div class="event-card-content">
+                        <h4>Mandalika Festival</h4>
+                        <span>📅 08 – 30 Agustus</span>
+                        <span>📍 Lombok, NTB</span>
+                        <p>Festival budaya dan hiburan berskala internasional.</p>
+                        <a href="#" class="event-btn">Lihat Detail</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="destinasi" class="destinasi-section">
+            <h2>JELAJAHI NUSANTARA</h2>
+            <p>Temukan Wilayah-Wilayah Indonesia</p>
+            <div class="destinasi-grid">
+                <div class="destinasi-card">
+                    <img src="https://plus.unsplash.com/premium_photo-1677829177642-30def98b0963?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="bali" class="destinasi-img">
+                    <div class="text-content">
+                        <p>Bali</p>
+                    </div>
+                </div>
+
+                <div class="destinasi-card">
+                    <img src="https://images.unsplash.com/photo-1620549146396-9024d914cd99?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="jawa" class="destinasi-img">
+                    <div class="text-content">
+                        <p>Jawa</p>
+                    </div>
+                </div>
+
+                <div class="destinasi-card">
+                    <img src="https://discoveryourindonesia.com/wp-content/uploads/2017/05/Things-to-do-Lake-Toba-1140x550.jpg"
+                        alt="sumatera" class="destinasi-img">
+                    <div class="text-content">
+                        <p>Sumatera</p>
+                    </div>
+                </div>
+
+                <div class="destinasi-card">
+                    <img src="https://images.unsplash.com/photo-1702664045144-8c97b3034d26?q=80&w=682&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="maluku" class="destinasi-img">
+                    <div class="text-content">
+                        <p>Maluku</p>
+                    </div>
+                </div>
+
+                <div class="destinasi-card">
+                    <img src="https://media.istockphoto.com/id/589105868/photo/mahawu-volcano-sulawesi-indonesia.webp?a=1&b=1&s=612x612&w=0&k=20&c=-kWSA7pcVtM3JZxRmNBWg-gMzv0TTxmYJVzaZVmj_qk="
+                        alt="sulawesi" class="destinasi-img">
+                    <div class="text-content">
+                        <p>Sulawesi</p>
+                    </div>
+                </div>
+
+                <div class="destinasi-card">
+                    <img src="https://media.istockphoto.com/id/637910694/photo/traditional-tribal-hut-of-kenyan-people.webp?a=1&b=1&s=612x612&w=0&k=20&c=SYPAixhluv6KKLkzaasHOXvU5JeJe7GCGvrqEl6i_go="
+                        alt="papua" class="destinasi-img">
+                    <div class="text-content">
+                        <p>Papua</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="perjalanan" class="perjalanan-section">
+            <h2>Rencanakan Perjalanan Anda</h2>
+            <p class="section-desc">
+                Panduan lengkap untuk perjalanan wisata Anda di Indonesia.
+            </p>
+
+            <div class="perjalanan-item">
+                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05" alt="transportasi">
+                <div class="perjalanan-text">
+                    <h3>Transportasi ✈️</h3>
+                    <ul>
+                        <li>✈️ Penerbangan domestik & internasional</li>
+                        <li>🚆 Kereta api antar kota</li>
+                        <li>🚢 Kapal laut & ferry antar pulau</li>
+                        <li>🚌 Transportasi lokal (ojek, bus, sewa mobil)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="perjalanan-item reverse">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945" alt="hotel">
+                <div class="perjalanan-text">
+                    <h3>Akomodasi 🏨</h3>
+                    <ul>
+                        <li>🌟 Hotel berbintang & resort mewah</li>
+                        <li>🏡 Villa & homestay tradisional</li>
+                        <li>🎒 Penginapan ramah backpacker</li>
+                        <li>📍 Lokasi strategis dekat objek wisata</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="perjalanan-item">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="tips wisata">
+                <div class="perjalanan-text">
+                    <h3>Tips Wisata 🌍</h3>
+                    <ul>
+                        <li>🌤️ Periksa cuaca sebelum berangkat</li>
+                        <li>🤝 Hormati budaya & adat lokal</li>
+                        <li>🛂 Siapkan dokumen perjalanan</li>
+                        <li>🧳 Jaga barang & keamanan pribadi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="sosial_media" class="hubungi-section">
+            <div class="hubungi-container">
+
+                <div class="hubungi-info">
+                    <h2>Hubungi Kami 📞</h2>
+                    <p>Kami siap membantu perjalanan impian Anda di seluruh Indonesia 🌍</p>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Jakarta, Indonesia</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>wonderfulindoenesia38@gmail.com</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+62 812 3456 7890</span>
+                    </div>
+
+                    <div class="sosial-icons">
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-youtube"></i>
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                </div>
+
+                <div class="hubungi-form">
+                    <form>
+                        <input type="text" placeholder="Nama Lengkap" required>
+                        <input type="email" placeholder="Email" required>
+                        <textarea placeholder="Pesan Anda..." rows="5" required></textarea>
+                        <button type="submit">Kirim Pesan ✉️</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
